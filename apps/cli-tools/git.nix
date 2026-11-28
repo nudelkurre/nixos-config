@@ -10,6 +10,9 @@
                 alias = {
                     st = "status";
                 };
+                init = {
+                    defaultBranchName = "main";
+                };
                 user = {
                     email = "nudelkurre@protonmail.com";
                     name = "Emil Wendin";
