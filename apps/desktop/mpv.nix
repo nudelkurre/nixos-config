@@ -29,6 +29,8 @@ in
             "CLOSE_WIN" = "ignore";
             "Q" = "ignore";
             "MBTN_MID" = "quit";
+
+            "MBTN_RIGHT" = "cycle pause";
         };
         config = {
             fullscreen = true;
