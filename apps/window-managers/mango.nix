@@ -129,6 +129,8 @@ in
     wayland.windowManager.mango = {
         enable = true;
         settings = {
+            auto_reload_config = 1;
+
             # Keyboard setting
             xkb_rules_layout = cfg.keyboard.language;
             xkb_rules_variant = cfg.keyboard.variant;
