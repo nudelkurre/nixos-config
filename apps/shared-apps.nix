@@ -13,7 +13,7 @@
             python3
             qpwgraph
             seahorse
-            vesktop
+            unstable.vesktop
             virt-viewer
             wl-clipboard
             yt-dlp
