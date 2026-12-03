@@ -32,20 +32,6 @@
                 "net.bridge.bridge-nf-call-ip6tables" = "0";
             };
         };
-        loader = {
-            systemd-boot = {
-                enable = false;
-            };
-            efi = {
-                canTouchEfiVariables = true;
-            };
-            grub = {
-                device = "nodev";
-                efiSupport = true;
-                enable = true;
-                useOSProber = true;
-            };
-        };
         kernelParams = [
             "quiet"
         ];
@@ -72,18 +58,7 @@
             };
         };
         systemPackages = with pkgs; [
-            dnsutils
-            file
-            git
-            lm_sensors
-            nano
             htop
-            p7zip
-            unrar
-            unzip
-            usbutils
-            xdg-utils
-            zip
         ];
     };
 
@@ -177,34 +152,6 @@
                 id = 30;
                 interface = "eth0";
             };
-        };
-    };
-
-    # Set expreimental flags to use flakes
-    nix = {
-        gc = {
-            automatic = true;
-            dates = "weekly";
-            options = "--delete-older-than 14d";
-        };
-        settings = {
-            experimental-features = [
-                "nix-command"
-                "flakes"
-            ];
-            substituters = [
-                "https://cache.nixos.org/"
-                "https://nix-community.cachix.org"
-            ];
-            trusted-public-keys = [
-                "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-            ];
-        };
-    };
-
-    nixpkgs = {
-        config = {
-            allowUnfree = true;
         };
     };
 

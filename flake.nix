@@ -244,6 +244,7 @@
                         }
                         ./machines/desktop/configuration.nix
                         ./machines/desktop/hardware-configuration-desktop.nix
+                        ./machines/shared
                         ./options/nixos.nix
                         sops-nix.nixosModules.sops
                         home-manager.nixosModules.home-manager
@@ -294,6 +295,7 @@
                         }
                         ./machines/laptop/configuration.nix
                         ./machines/laptop/hardware-configuration-laptop.nix
+                        ./machines/shared
                         ./options/nixos.nix
                         sops-nix.nixosModules.sops
                         home-manager.nixosModules.home-manager
@@ -324,6 +326,8 @@
                     modules = [
                         ./machines/server/configuration.nix
                         ./machines/server/hardware-configuration-server.nix
+                        ./machines/shared
+                        ./options/nixos.nix
                         sops-nix.nixosModules.sops
                     ];
                     specialArgs = { inherit sharedSettings; };

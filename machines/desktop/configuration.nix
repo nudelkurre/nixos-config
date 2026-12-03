@@ -41,36 +41,6 @@ in
         kernelParams = [
             "quiet"
         ];
-        loader = {
-            efi = {
-                canTouchEfiVariables = true;
-            };
-            grub = {
-                device = "nodev";
-                efiSupport = true;
-                enable = false;
-                theme = "${pkgs.catppuccin-grub}";
-                useOSProber = true;
-            };
-            systemd-boot = {
-                configurationLimit = 10;
-                editor = false;
-                enable = true;
-                memtest86 = {
-                    enable = true;
-                };
-            };
-        };
-        # Settings for plymouth splash screen
-        plymouth = {
-            enable = true;
-            theme = "catppuccin-${config.theme.variant}";
-            themePackages = [
-                (pkgs.catppuccin-plymouth.override {
-                    variant = config.theme.variant;
-                })
-            ];
-        };
     };
 
     console = {
@@ -90,21 +60,8 @@ in
         };
         systemPackages = with pkgs; [
             amdgpu_top
-            dnsutils
-            file
-            git
             headsetcontrol
             libnotify
-            libva-utils
-            nano
-            p7zip
-            pulseaudio
-            sops
-            unrar
-            unzip
-            usbutils
-            xdg-utils
-            zip
         ];
     };
 
@@ -161,24 +118,6 @@ in
             };
         };
 
-    # Set fonts to install
-    fonts = {
-        fontDir = {
-            decompressFonts = true;
-            enable = true;
-        };
-        packages = with pkgs; [
-            freefont_ttf
-            monaspace
-            nerd-fonts.monaspace
-            nerd-fonts.noto
-            noto-fonts
-            noto-fonts-cjk-sans
-            noto-fonts-color-emoji
-            openmoji-black
-            openmoji-color
-        ];
-    };
 
     hardware = {
         amdgpu = {
@@ -328,38 +267,6 @@ in
                 id = 30;
                 interface = "eth0";
             };
-        };
-    };
-
-    # Set expreimental flags to use flakes
-    nix = {
-        gc = {
-            automatic = true;
-            dates = "daily";
-            options = "--delete-older-than 3d";
-        };
-        optimise = {
-            automatic = true;
-            dates = "daily";
-        };
-        settings = {
-            experimental-features = [
-                "nix-command"
-                "flakes"
-            ];
-            substituters = [
-                "https://cache.nixos.org/"
-                "https://nix-community.cachix.org"
-            ];
-            trusted-public-keys = [
-                "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-            ];
-        };
-    };
-
-    nixpkgs = {
-        config = {
-            allowUnfree = true;
         };
     };
 
