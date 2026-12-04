@@ -1,6 +1,5 @@
 {
     pkgs,
-    lib,
     config,
     sharedSettings,
     ...
@@ -251,38 +250,6 @@
         niri = {
             enable = true;
         };
-        regreet = {
-            cursorTheme = {
-                name = "Bibata-Modern-Ice";
-                package = pkgs.bibata-cursors;
-            };
-            enable = true;
-            font = {
-                name = "MonaspiceRn Nerd Font Mono";
-                size = 12;
-            };
-            settings = {
-                commands = {
-                    reboot = [
-                        "systemctl"
-                        "reboot"
-                    ];
-                    poweroff = [
-                        "systemctl"
-                        "poweroff"
-                    ];
-                };
-                widget.clock = {
-                    format = "%A %Y-%m-%d %H:%M:%S";
-                    resolution = "500ms";
-                    timezone = sharedSettings.timeZone;
-                };
-            };
-            theme = {
-                name = config.theme.gtk.name;
-                package = config.theme.gtk.package;
-            };
-        };
         steam = {
             enable = true;
             gamescopeSession = {
@@ -350,41 +317,6 @@
         gnome = {
             gnome-keyring = {
                 enable = true;
-            };
-        };
-        greetd = {
-            enable = true;
-            settings = {
-                default_session = 
-                    let
-                        outputs = lib.strings.concatStringsSep "\n" (
-                            map (
-                                m:
-                                let
-                                    resolution = "${toString m.width}x${toString m.height}@${toString m.refreshRate}Hz";
-                                in
-                                if m.name == config.monitors.primary then ''
-                                    output "${m.name}" {
-                                        pos 0 0
-                                        resolution ${resolution}
-                                        transform ${toString m.transform}
-                                    }
-                                '' else ''
-                                    output "${m.name}" {
-                                        disable
-                                        power on
-                                    }
-                                ''
-                            ) (config.monitors.outputs)
-                        );
-                        swayConfig = pkgs.writeText "greetd-sway-config" ''
-                            exec "${config.programs.regreet.package}/bin/regreet; swaymsg exit"
-                            ${outputs}
-                        '';
-                    in
-                    {
-                    command = "${config.programs.sway.package}/bin/sway --config ${swayConfig}";
-                };
             };
         };
         logind = {
