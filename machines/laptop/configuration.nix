@@ -127,6 +127,9 @@
         };
     };
 
+    # Enable gui settings in shared config
+    hasGui = true;
+
     # Select internationalisation properties.
     i18n = {
         defaultLocale = sharedSettings.locale;

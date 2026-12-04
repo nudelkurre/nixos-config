@@ -2,6 +2,11 @@
 with lib;
 {
     options = {
+        hasGui = mkOption {
+            type = types.bool;
+            default = false;
+            description = "Set to enable gui in shared settings";
+        };
         monitors = {
             outputs = mkOption {
                 type = types.listOf (
