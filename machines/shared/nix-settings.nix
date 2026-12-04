@@ -33,4 +33,13 @@
             allowUnfree = true;
         };
     };
+    systemd = {
+        services = {
+            nix-gc = {
+                serviceConfig = {
+                    ExecStartPost = "/run/current-system/bin/switch-to-configuration boot";
+                };
+            };
+        };
+    };
 }
