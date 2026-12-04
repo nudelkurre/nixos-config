@@ -1,6 +1,5 @@
 {
     pkgs,
-    lib,
     config,
     sharedSettings,
     ...
@@ -29,29 +28,6 @@
         kernelParams = [
             "quiet"
         ];
-        loader = {
-            efi = {
-                canTouchEfiVariables = true;
-            };
-            grub = {
-                device = "nodev";
-                efiSupport = true;
-                enable = false;
-                useOSProber = true;
-            };
-            systemd-boot = {
-                configurationLimit = 10;
-                editor = false;
-                enable = true;
-                memtest86 = {
-                    enable = true;
-                };
-            };
-        };
-        # Settings for plymouth splash screen
-        plymouth = {
-            enable = true;
-        };
     };
 
     console = {
@@ -68,21 +44,8 @@
     environment = {
         systemPackages = with pkgs; [
             brightnessctl
-            dnsutils
-            file
-            git
             intel-gpu-tools
             libnotify
-            libva-utils
-            nano
-            p7zip
-            pulseaudio
-            sops
-            unrar
-            unzip
-            usbutils
-            xdg-utils
-            zip
         ];
         pathsToLink = [
             "/share/zsh"
@@ -134,25 +97,6 @@
         };
     };
 
-    # Set fonts to install
-    fonts = {
-        fontDir = {
-            decompressFonts = true;
-            enable = true;
-        };
-        packages = with pkgs; [
-            freefont_ttf
-            monaspace
-            nerd-fonts.monaspace
-            nerd-fonts.noto
-            noto-fonts
-            noto-fonts-cjk-sans
-            noto-fonts-color-emoji
-            openmoji-black
-            openmoji-color
-        ];
-    };
-
     hardware = {
         bluetooth = {
             enable = true;
@@ -182,6 +126,9 @@
             enable = true;
         };
     };
+
+    # Enable gui settings in shared config
+    hasGui = true;
 
     # Select internationalisation properties.
     i18n = {
@@ -283,41 +230,8 @@
         };
     };
 
-    # Set expreimental flags to use flakes
-    nix = {
-        gc = {
-            automatic = true;
-            dates = "daily";
-            options = "--delete-older-than 3d";
-        };
-        settings = {
-            experimental-features = [
-                "nix-command"
-                "flakes"
-            ];
-            substituters = [
-                "https://cache.nixos.org/"
-                "https://nix-community.cachix.org"
-            ];
-            trusted-public-keys = [
-                "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-            ];
-            keep-derivations = true;
-            keep-outputs = true;
-        };
-    };
-
-    nixpkgs = {
-        config = {
-            allowUnfree = true;
-        };
-    };
-
     # Programs to enable
     programs = {
-        dconf = {
-            enable = true;
-        };
         gamemode = {
             enable = true;
         };
@@ -328,44 +242,6 @@
             agent = {
                 enable = true;
                 enableSSHSupport = true;
-            };
-        };
-        mango = {
-            enable = true;
-        };
-        niri = {
-            enable = true;
-        };
-        regreet = {
-            cursorTheme = {
-                name = "Bibata-Modern-Ice";
-                package = pkgs.bibata-cursors;
-            };
-            enable = true;
-            font = {
-                name = "MonaspiceRn Nerd Font Mono";
-                size = 12;
-            };
-            settings = {
-                commands = {
-                    reboot = [
-                        "systemctl"
-                        "reboot"
-                    ];
-                    poweroff = [
-                        "systemctl"
-                        "poweroff"
-                    ];
-                };
-                widget.clock = {
-                    format = "%A %Y-%m-%d %H:%M:%S";
-                    resolution = "500ms";
-                    timezone = sharedSettings.timeZone;
-                };
-            };
-            theme = {
-                name = config.theme.gtk.name;
-                package = config.theme.gtk.package;
             };
         };
         steam = {
@@ -379,10 +255,6 @@
                 ];
                 enable = true;
             };
-        };
-        sway = {
-            enable = true;
-            extraPackages = [ ];
         };
         virt-manager = {
             enable = true;
@@ -435,41 +307,6 @@
         gnome = {
             gnome-keyring = {
                 enable = true;
-            };
-        };
-        greetd = {
-            enable = true;
-            settings = {
-                default_session = 
-                    let
-                        outputs = lib.strings.concatStringsSep "\n" (
-                            map (
-                                m:
-                                let
-                                    resolution = "${toString m.width}x${toString m.height}@${toString m.refreshRate}Hz";
-                                in
-                                if m.name == config.monitors.primary then ''
-                                    output "${m.name}" {
-                                        pos 0 0
-                                        resolution ${resolution}
-                                        transform ${toString m.transform}
-                                    }
-                                '' else ''
-                                    output "${m.name}" {
-                                        disable
-                                        power on
-                                    }
-                                ''
-                            ) (config.monitors.outputs)
-                        );
-                        swayConfig = pkgs.writeText "greetd-sway-config" ''
-                            exec "${config.programs.regreet.package}/bin/regreet; swaymsg exit"
-                            ${outputs}
-                        '';
-                    in
-                    {
-                    command = "${config.programs.sway.package}/bin/sway --config ${swayConfig}";
-                };
             };
         };
         logind = {
@@ -621,27 +458,5 @@
         libvirtd = {
             enable = true;
         };
-    };
-
-    xdg = {
-        portal = {
-            config = {
-                common = {
-                    default = [
-                        "gtk"
-                    ];
-                };
-            };
-            enable = true;
-            extraPortals = [
-                pkgs.xdg-desktop-portal-gtk
-            ];
-        };
-    };
-
-    # Settings for zRam
-    zramSwap = {
-        enable = true;
-        memoryPercent = 75;
     };
 }

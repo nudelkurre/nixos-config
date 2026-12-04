@@ -79,6 +79,7 @@ in
             pcsx2
             socat
             texliveMedium
+            unstable.xenia-canary
         ];
         sessionVariables = {
             EDITOR = "nano";

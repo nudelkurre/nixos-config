@@ -1,19 +1,9 @@
 {
     pkgs,
-    lib,
     config,
     sharedSettings,
     ...
 }:
-let
-    capitalize =
-        str:
-        if str == "" then
-            ""
-        else
-            lib.strings.toUpper (builtins.substring 0 1 str)
-            + lib.strings.toLower (builtins.substring 1 (builtins.stringLength str - 1) str);
-in
 {
     boot = {
         blacklistedKernelModules = [
@@ -41,36 +31,6 @@ in
         kernelParams = [
             "quiet"
         ];
-        loader = {
-            efi = {
-                canTouchEfiVariables = true;
-            };
-            grub = {
-                device = "nodev";
-                efiSupport = true;
-                enable = false;
-                theme = "${pkgs.catppuccin-grub}";
-                useOSProber = true;
-            };
-            systemd-boot = {
-                configurationLimit = 10;
-                editor = false;
-                enable = true;
-                memtest86 = {
-                    enable = true;
-                };
-            };
-        };
-        # Settings for plymouth splash screen
-        plymouth = {
-            enable = true;
-            theme = "catppuccin-${config.theme.variant}";
-            themePackages = [
-                (pkgs.catppuccin-plymouth.override {
-                    variant = config.theme.variant;
-                })
-            ];
-        };
     };
 
     console = {
@@ -90,21 +50,8 @@ in
         };
         systemPackages = with pkgs; [
             amdgpu_top
-            dnsutils
-            file
-            git
             headsetcontrol
             libnotify
-            libva-utils
-            nano
-            p7zip
-            pulseaudio
-            sops
-            unrar
-            unzip
-            usbutils
-            xdg-utils
-            zip
         ];
     };
 
@@ -161,24 +108,6 @@ in
             };
         };
 
-    # Set fonts to install
-    fonts = {
-        fontDir = {
-            decompressFonts = true;
-            enable = true;
-        };
-        packages = with pkgs; [
-            freefont_ttf
-            monaspace
-            nerd-fonts.monaspace
-            nerd-fonts.noto
-            noto-fonts
-            noto-fonts-cjk-sans
-            noto-fonts-color-emoji
-            openmoji-black
-            openmoji-color
-        ];
-    };
 
     hardware = {
         amdgpu = {
@@ -222,6 +151,9 @@ in
             enable = true;
         };
     };
+
+    # Enable gui settings in shared config
+    hasGui = true;
 
     # Select internationalisation properties.
     i18n = {
@@ -331,38 +263,6 @@ in
         };
     };
 
-    # Set expreimental flags to use flakes
-    nix = {
-        gc = {
-            automatic = true;
-            dates = "daily";
-            options = "--delete-older-than 3d";
-        };
-        optimise = {
-            automatic = true;
-            dates = "daily";
-        };
-        settings = {
-            experimental-features = [
-                "nix-command"
-                "flakes"
-            ];
-            substituters = [
-                "https://cache.nixos.org/"
-                "https://nix-community.cachix.org"
-            ];
-            trusted-public-keys = [
-                "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-            ];
-        };
-    };
-
-    nixpkgs = {
-        config = {
-            allowUnfree = true;
-        };
-    };
-
     powerManagement = {
         enable = true;
         cpuFreqGovernor = "performance";
@@ -370,9 +270,6 @@ in
 
     # Programs to enable
     programs = {
-        dconf = {
-            enable = true;
-        };
         gamemode = {
             enable = true;
         };
@@ -397,57 +294,8 @@ in
             enable = true;
             openFirewall = true;
         };
-        mango = {
-            enable = true;
-        };
-        niri = {
-            enable = true;
-        };
-        regreet = {
-            cursorTheme = {
-                name = "Afterglow-Recolored-Catppuccin-${capitalize config.theme.color.main}";
-                package = pkgs.afterglow-cursors-recolored.override {
-                    themeVariants = [ "Catppuccin" ];
-                    catppuccinColorVariants = [ (capitalize config.theme.color.main) ];
-                };
-            };
-            enable = true;
-            font = {
-                name = "MonaspiceRn Nerd Font Mono";
-                size = 16;
-            };
-            settings = {
-                background = {
-                    path = "/etc/greetd/regreet-horizontal-bg";
-                    fit = "Cover";
-                };
-                commands = {
-                    reboot = [
-                        "systemctl"
-                        "reboot"
-                    ];
-                    poweroff = [
-                        "systemctl"
-                        "poweroff"
-                    ];
-                };
-                widget.clock = {
-                    format = "%A %Y-%m-%d %H:%M:%S";
-                    resolution = "500ms";
-                    timezone = sharedSettings.timeZone;
-                };
-            };
-            theme = {
-                name = config.theme.gtk.name;
-                package = config.theme.gtk.package;
-            };
-        };
         steam = {
             enable = true;
-        };
-        sway = {
-            enable = true;
-            extraPackages = [ ];
         };
         virt-manager = {
             enable = true;
@@ -518,44 +366,6 @@ in
         gnome = {
             gnome-keyring = {
                 enable = true;
-            };
-        };
-        greetd = {
-            enable = true;
-            settings = {
-                default_session =
-                    let
-                        outputs = lib.strings.concatStringsSep "\n" (
-                            map (
-                                m:
-                                let
-                                    resolution = "${toString m.width}x${toString m.height}@${toString m.refreshRate}Hz";
-                                in
-                                if m.name == config.monitors.primary then
-                                    ''
-                                        output "${m.name}" {
-                                            pos 0 0
-                                            resolution ${resolution}
-                                            transform ${toString m.transform}
-                                        }
-                                    ''
-                                else
-                                    ''
-                                        output "${m.name}" {
-                                            disable
-                                            power on
-                                        }
-                                    ''
-                            ) (config.monitors.outputs)
-                        );
-                        swayConfig = pkgs.writeText "greetd-sway-config" ''
-                            exec "${config.programs.regreet.package}/bin/regreet; swaymsg exit"
-                            ${outputs}
-                        '';
-                    in
-                    {
-                        command = "${config.programs.sway.package}/bin/sway --config ${swayConfig}";
-                    };
             };
         };
         gvfs = {
@@ -749,34 +559,6 @@ in
     };
 
     systemd = {
-        services = {
-            nix-gc = {
-                serviceConfig = {
-                    ExecStartPost = "/run/current-system/bin/switch-to-configuration boot";
-                };
-            };
-            regreet-random-bg = {
-                after = [ "basic.target" ];
-                before = [
-                    "greetd.service"
-                    "graphical.target"
-                ];
-                description = "Create link to random wallpaper";
-                serviceConfig = {
-                    ExecStart = pkgs.writeShellScript "random-bg" ''
-                        ln -sf $(find ${pkgs.mypkgs.wallpapers}/share/wallpapers/horizontal | grep -P '(png|jpg|jpeg)' | shuf -n 1) /etc/greetd/regreet-horizontal-bg
-                        ln -sf $(find ${pkgs.mypkgs.wallpapers}/share/wallpapers/vertical | grep -P '(png|jpg|jpeg)' | shuf -n 1) /etc/greetd/regreet-vertical-bg
-                    '';
-                    ExecStop = pkgs.writeShellScript "clean-random-bg" ''
-                        rm /etc/greetd/regreet-horizontal-bg
-                        rm /etc/greetd/regreet-vertical-bg
-                    '';
-                    RemainAfterExit = "yes";
-                    Type = "oneshot";
-                };
-                wantedBy = [ "multi-user.target" ];
-            };
-        };
         settings = {
             Manager = {
                 DefaultTimeoutStopSec = "10s";
@@ -877,27 +659,5 @@ in
         spiceUSBRedirection = {
             enable = true;
         };
-    };
-
-    xdg = {
-        portal = {
-            config = {
-                common = {
-                    default = [
-                        "gtk"
-                    ];
-                };
-            };
-            enable = true;
-            extraPortals = [
-                pkgs.xdg-desktop-portal-gtk
-            ];
-        };
-    };
-
-    # Settings for zRam
-    zramSwap = {
-        enable = true;
-        memoryPercent = 75;
     };
 }
