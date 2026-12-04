@@ -1,11 +1,13 @@
+{lib, hasGui ? false, ...}:
 {
     imports = [
         ./bootloader.nix
         ./fonts.nix
-        ./login-manager.nix
         ./nix-settings.nix
         ./systempackages.nix
-        ./window-managers.nix
         ./zram.nix
+    ] ++ lib.optionals hasGui [
+        ./login-manager.nix
+        ./window-managers.nix
     ];
 }
