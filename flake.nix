@@ -269,7 +269,10 @@
                             };
                         }
                     ];
-                    specialArgs = { inherit sharedSettings; };
+                    specialArgs = {
+                        inherit sharedSettings;
+                        hasGui = true;
+                    };
                 };
                 laptop = nixpkgs.lib.nixosSystem {
                     modules = [
@@ -320,7 +323,10 @@
                             };
                         }
                     ];
-                    specialArgs = { inherit sharedSettings; };
+                    specialArgs = {
+                        inherit sharedSettings;
+                        hasGui = true;
+                    };
                 };
                 server = nixpkgs.lib.nixosSystem {
                     modules = [
@@ -330,7 +336,10 @@
                         ./options/nixos.nix
                         sops-nix.nixosModules.sops
                     ];
-                    specialArgs = { inherit sharedSettings; };
+                    specialArgs = {
+                        inherit sharedSettings;
+                        hasGui = false;
+                    };
                 };
             };
             packages.x86_64-linux = {
