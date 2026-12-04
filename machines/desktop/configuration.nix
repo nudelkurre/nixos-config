@@ -270,9 +270,6 @@
 
     # Programs to enable
     programs = {
-        dconf = {
-            enable = true;
-        };
         gamemode = {
             enable = true;
         };
@@ -297,18 +294,8 @@
             enable = true;
             openFirewall = true;
         };
-        mango = {
-            enable = true;
-        };
-        niri = {
-            enable = true;
-        };
         steam = {
             enable = true;
-        };
-        sway = {
-            enable = true;
-            extraPackages = [ ];
         };
         virt-manager = {
             enable = true;
@@ -671,22 +658,6 @@
         };
         spiceUSBRedirection = {
             enable = true;
-        };
-    };
-
-    xdg = {
-        portal = {
-            config = {
-                common = {
-                    default = [
-                        "gtk"
-                    ];
-                };
-            };
-            enable = true;
-            extraPortals = [
-                pkgs.xdg-desktop-portal-gtk
-            ];
         };
     };
 }
