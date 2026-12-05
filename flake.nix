@@ -77,6 +77,14 @@
                         hash = "sha256-BpxnzY9GOs9sTv/ZWAwYiiJS7VfaMtp5HHOtXDAGgc0=";
                     };
                 });
+                ngb = prev.ngb.overrideAttrs (old: {
+                    makeWrapperArgs = [
+                        "--prefix"
+                        "LD_LIBRARY_PATH"
+                        ":"
+                        "${pkgs.gtk4-layer-shell}/lib"
+                    ];
+                });
             };
             pkgs = import nixpkgs {
                 inherit system;
