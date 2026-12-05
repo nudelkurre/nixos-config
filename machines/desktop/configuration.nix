@@ -24,9 +24,6 @@
                     };
                 };
             };
-            systemd = {
-                enable = true;
-            };
         };
         kernelParams = [
             "quiet"
@@ -350,9 +347,6 @@
     services = {
         dbus = {
             enable = true;
-            packages = [
-                pkgs.gcr
-            ];
         };
         flatpak = {
             enable = true;

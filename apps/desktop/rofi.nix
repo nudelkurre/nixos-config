@@ -10,21 +10,22 @@ in
 {
     programs.rofi = {
         enable = true;
-        cycle = true;
-        extraConfig = {
+        settings = {
+            cycle = true;
             disable-history = mkLiteral "true";
             drun-display-format = "{name}";
             drun-match-fields = "name,categories";
             fixed-num-lines = mkLiteral "false";
             hover-select = mkLiteral "false";
             icon-theme = "${config.gtk.iconTheme.name}";
+            location = 0;
+            modes = [ "drun" ];
             scroll-method = mkLiteral "1";
             show-icons = mkLiteral "true";
             sort = mkLiteral "true";
             sorting-method = "fzf";
+            terminal = "kitty";
         };
-        location = "center";
-        modes = [ "drun" ];
         package = pkgs.rofi.override {
             rofi-unwrapped = pkgs.rofi-unwrapped.overrideAttrs (old: {
                 postInstall = (old.postInstall or "") + ''
@@ -56,7 +57,6 @@ in
                 '';
             });
         };
-        terminal = "kitty";
         theme = {
             "*" = {
                 background-color = mkLiteral "transparent";

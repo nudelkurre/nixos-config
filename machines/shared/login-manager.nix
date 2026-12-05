@@ -15,47 +15,6 @@ let
             + lib.strings.toLower (builtins.substring 1 (builtins.stringLength str - 1) str);
 in
 {
-    programs = {
-        regreet = {
-            cursorTheme = {
-                name = "Afterglow-Recolored-Catppuccin-${capitalize config.theme.color.main}";
-                package = pkgs.afterglow-cursors-recolored.override {
-                    themeVariants = [ "Catppuccin" ];
-                    catppuccinColorVariants = [ (capitalize config.theme.color.main) ];
-                };
-            };
-            enable = true;
-            font = {
-                name = "MonaspiceRn Nerd Font Mono";
-                size = 16;
-            };
-            settings = {
-                background = {
-                    path = "/etc/greetd/regreet-horizontal-bg";
-                    fit = "Cover";
-                };
-                commands = {
-                    reboot = [
-                        "systemctl"
-                        "reboot"
-                    ];
-                    poweroff = [
-                        "systemctl"
-                        "poweroff"
-                    ];
-                };
-                widget.clock = {
-                    format = "%A %Y-%m-%d %H:%M:%S";
-                    resolution = "500ms";
-                    timezone = sharedSettings.timeZone;
-                };
-            };
-            theme = {
-                name = config.theme.gtk.name;
-                package = config.theme.gtk.package;
-            };
-        };
-    };
     services = {
         greetd = {
             enable = true;
@@ -86,13 +45,54 @@ in
                             ) (config.monitors.outputs)
                         );
                         swayConfig = pkgs.writeText "greetd-sway-config" ''
-                            exec "${config.programs.regreet.package}/bin/regreet; swaymsg exit"
+                            exec "${config.services.displayManager.regreet.package}/bin/regreet; swaymsg exit"
                             ${outputs}
                         '';
                     in
                     {
                         command = "${config.programs.sway.package}/bin/sway --config ${swayConfig}";
                     };
+            };
+        };
+        displayManager = {
+            regreet = {
+                cursorTheme = {
+                    name = "Afterglow-Recolored-Catppuccin-${capitalize config.theme.color.main}";
+                    package = pkgs.afterglow-cursors-recolored.override {
+                        themeVariants = [ "Catppuccin" ];
+                        catppuccinColorVariants = [ (capitalize config.theme.color.main) ];
+                    };
+                };
+                enable = true;
+                font = {
+                    name = "MonaspiceRn Nerd Font Mono";
+                    size = 16;
+                };
+                settings = {
+                    background = {
+                        path = "/etc/greetd/regreet-horizontal-bg";
+                        fit = "Cover";
+                    };
+                    commands = {
+                        reboot = [
+                            "systemctl"
+                            "reboot"
+                        ];
+                        poweroff = [
+                            "systemctl"
+                            "poweroff"
+                        ];
+                    };
+                    widget.clock = {
+                        format = "%A %Y-%m-%d %H:%M:%S";
+                        resolution = "500ms";
+                        timezone = sharedSettings.timeZone;
+                    };
+                };
+                theme = {
+                    name = config.theme.gtk.name;
+                    package = config.theme.gtk.package;
+                };
             };
         };
     };

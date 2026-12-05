@@ -19,6 +19,7 @@ in
         };
     };
     home.pointerCursor = {
+        enable = true;
         gtk.enable = true;
         name = "${config.gtk.cursorTheme.name}";
         package = config.gtk.cursorTheme.package;

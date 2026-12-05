@@ -21,9 +21,6 @@
                     };
                 };
             };
-            systemd = {
-                enable = true;
-            };
         };
         kernelParams = [
             "quiet"
