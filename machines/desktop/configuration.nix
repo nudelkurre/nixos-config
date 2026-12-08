@@ -105,7 +105,6 @@
             };
         };
 
-
     hardware = {
         amdgpu = {
             initrd = {
@@ -308,15 +307,12 @@
                         enable = false;
                     };
                 };
-                greetd = {
+                greetd = { };
+                login = {
                     u2f = {
                         enable = false;
                     };
-                };
-                login = {
-                    u2f = {
-                        enable = true;
-                    };
+                    enableGnomeKeyring = true;
                 };
                 sudo = {
                     u2f = {
