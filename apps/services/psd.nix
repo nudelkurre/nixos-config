@@ -6,7 +6,7 @@
             "chromium"
             "firefox"
         ];
-        enable = true;
+        enable = false;
         resyncTimer = "1h";
         useBackup = true;
     };

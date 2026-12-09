@@ -21,9 +21,6 @@
                     };
                 };
             };
-            systemd = {
-                enable = true;
-            };
         };
         kernelParams = [
             "quiet"
@@ -264,15 +261,22 @@
     security = {
         pam = {
             services = {
-                gtklock = { };
-                greetd = {
-                    u2fAuth = false;
+                gtklock = {
+                    u2f = {
+                        enable = false;
+                    };
                 };
+                greetd = { };
                 login = {
-                    u2fAuth = true;
+                    u2f = {
+                        enable = false;
+                    };
+                    enableGnomeKeyring = true;
                 };
                 sudo = {
-                    u2fAuth = true;
+                    u2f = {
+                        enable = true;
+                    };
                 };
             };
             u2f = {

@@ -2,11 +2,10 @@
     description = "A very basic flake";
 
     inputs = {
-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
         nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-        nixpkgs-old.url = "github:NixOS/nixpkgs/nixos-25.11";
         home-manager = {
-            url = "github:nix-community/home-manager/release-26.05";
+            url = "github:nix-community/home-manager/release-26.11";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         mangowm = {
@@ -27,7 +26,6 @@
             self,
             nixpkgs,
             nixpkgs-unstable,
-            nixpkgs-old,
             home-manager,
             mangowm,
             ngb,
@@ -44,30 +42,15 @@
                     };
                 };
             };
-            overlay-old = final: prev: {
-                old = import nixpkgs-old {
-                    inherit (final.stdenv.hostPlatform) system;
-                };
-            };
             mypkgs-overlay = final: prev: {
                 mypkgs = self.packages.${prev.stdenv.hostPlatform.system};
             };
             versions = {
                 intel-vaapi-driver = "2.4.5";
-                jellyfin-desktop = "2.0.0";
                 yt-dlp = "2026.11.23";
             };
             version-overlay = final: prev: {
                 firefox-esr = pkgs.firefox-esr-153;
-                old.jellyfin-desktop = prev.old.jellyfin-desktop.overrideAttrs (old: {
-                    version = versions.jellyfin-desktop;
-                    src = prev.fetchFromGitHub {
-                        owner = "jellyfin-archive";
-                        repo = "jellyfin-desktop-qt";
-                        rev = "ecf1dbd2f771119a7aecb23d3d4305280ccffed1";
-                        hash = "sha256-cbwc11tQL6SaqcQM6vdoKti1/EFb6dRI+vFFkh9mR0E=";
-                    };
-                });
                 yt-dlp = prev.yt-dlp.overrideAttrs (old: {
                     version = versions.yt-dlp;
                     src = prev.fetchFromGitHub {
@@ -76,6 +59,14 @@
                         rev = versions.yt-dlp;
                         hash = "sha256-BpxnzY9GOs9sTv/ZWAwYiiJS7VfaMtp5HHOtXDAGgc0=";
                     };
+                });
+                ngb = prev.ngb.overrideAttrs (old: {
+                    makeWrapperArgs = [
+                        "--prefix"
+                        "LD_LIBRARY_PATH"
+                        ":"
+                        "${pkgs.gtk4-layer-shell}/lib"
+                    ];
                 });
             };
             pkgs = import nixpkgs {
@@ -238,7 +229,6 @@
                                 mypkgs-overlay
                                 ngb.overlay
                                 overlay-unstable
-                                overlay-old
                                 version-overlay
                             ];
                         }
@@ -292,7 +282,6 @@
                                 mypkgs-overlay
                                 ngb.overlay
                                 overlay-unstable
-                                overlay-old
                                 version-overlay
                             ];
                         }

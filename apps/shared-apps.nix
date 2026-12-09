@@ -3,7 +3,7 @@
     home = {
         packages = with pkgs; [
             imv
-            old.jellyfin-desktop
+            unstable.jellyfin-desktop
             jq
             lm_sensors
             mypkgs.freetube

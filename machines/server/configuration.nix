@@ -16,7 +16,6 @@
                 };
             };
             systemd = {
-                enable = true;
                 mounts = [
                     {
                         what = "/dev/disk/by-label/Key";

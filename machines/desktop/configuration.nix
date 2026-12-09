@@ -24,9 +24,6 @@
                     };
                 };
             };
-            systemd = {
-                enable = true;
-            };
         };
         kernelParams = [
             "quiet"
@@ -45,9 +42,6 @@
 
     # System packages to install
     environment = {
-        sessionVariables = {
-            DRI_PRIME = "1";
-        };
         systemPackages = with pkgs; [
             amdgpu_top
             headsetcontrol
@@ -107,7 +101,6 @@
                 ];
             };
         };
-
 
     hardware = {
         amdgpu = {
@@ -311,15 +304,12 @@
                         enable = false;
                     };
                 };
-                greetd = {
+                greetd = { };
+                login = {
                     u2f = {
                         enable = false;
                     };
-                };
-                login = {
-                    u2f = {
-                        enable = true;
-                    };
+                    enableGnomeKeyring = true;
                 };
                 sudo = {
                     u2f = {
@@ -350,9 +340,6 @@
     services = {
         dbus = {
             enable = true;
-            packages = [
-                pkgs.gcr
-            ];
         };
         flatpak = {
             enable = true;
