@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation rec {
     pname = "freetube";
-    version = "0.26.0";
+    version = "0.26.1";
 
     src = fetchurl {
         url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube-${version}-beta-amd64.AppImage";
-        hash = "sha256-7mGARgaw7Tu76cI+jNSYGmOTiQH5u38QbKb6xQxqhrE=";
+        hash = "sha256-LExy/BpYf81/OkVvhdA6C65SpB5lk83yPiGJVuQXpuw=";
     };
 
     passthru.tests = nixosTests.freetube;
