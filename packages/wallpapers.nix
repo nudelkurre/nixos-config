@@ -1,6 +1,6 @@
 { stdenvNoCC, fetchurl, ... }:
 let
-    version = "2026-11-16";
+    version = "2026-12-12";
 in
 stdenvNoCC.mkDerivation {
     pname = "wallpapers";
@@ -8,7 +8,7 @@ stdenvNoCC.mkDerivation {
 
     src = fetchurl {
         url = "https://git.nudelkurre.com/nudelkurre/Wallpapers-images/archive/${version}.tar.gz";
-        hash = "sha256-RoVxeDBmcKS9iYfK80SUTg07vwF9FlkZKWgiP/S0F/I=";
+        hash = "sha256-QUbjZW6AKTyh00QBj78xd1qxQoy3lyzumhcXhcD8A6s=";
     };
 
     postInstall = ''
