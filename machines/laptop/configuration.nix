@@ -372,6 +372,9 @@
         defaultSopsFormat = "yaml";
 
         secrets = {
+            "userpassword" = {
+                neededForUsers = true;
+            };
             "wg-quick/private_key" = { };
             "wg-quick/preshared_key" = { };
             "wifi" = {
@@ -421,28 +424,6 @@
         timeZone = sharedSettings.timeZone;
     };
 
-    # Define a user account. Don't forget to set a password with ‘passwd’.
-    users = {
-        groups = {
-            "${sharedSettings.userName}" = {
-                gid = sharedSettings.groupId;
-            };
-        };
-        users = {
-            "${sharedSettings.userName}" = {
-                extraGroups = [
-                    "wheel"
-                    "video"
-                    "docker"
-                    "users"
-                    "libvirtd"
-                ]; # Enable ‘sudo’ for the user.
-                group = sharedSettings.userName;
-                isNormalUser = true;
-                shell = pkgs.zsh;
-            };
-        };
-    };
 
     virtualisation = {
         docker = {

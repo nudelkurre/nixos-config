@@ -207,7 +207,9 @@
         defaultSopsFormat = "yaml";
 
         secrets = {
-            
+            "userpassword" = {
+                neededForUsers = true;
+            };
         };
     };
 
@@ -243,36 +245,6 @@
     # Set your time zone.
     time = {
         timeZone = sharedSettings.timeZone;
-    };
-
-    # Define a user account. Don't forget to set a password with ‘passwd’.
-    users = {
-        groups = {
-            "${sharedSettings.userName}" = {
-                gid = sharedSettings.groupId;
-            };
-        };
-        users = {
-            "${sharedSettings.userName}" = {
-                extraGroups = [
-                    "wheel"
-                    "video"
-                    "docker"
-                    "users"
-                    "libvirtd"
-                ]; # Enable ‘sudo’ for the user.
-                group = "${sharedSettings.userName}";
-                isNormalUser = true;
-                openssh = {
-                    authorizedKeys = {
-                        keys = [
-                            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIINWKyIwExthLlL6WFZbnQCtiziwlMZxHB5XBuEYrsob emil@desktop"
-                            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINCZWLXnhQrNgPPBvXKqHNmpupG3IHw7Bq4cJOa87fJA emil@laptop"
-                        ];
-                    };
-                };
-            };
-        };
     };
 
     virtualisation = {
