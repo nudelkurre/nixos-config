@@ -154,6 +154,12 @@
         };
     };
 
+    programs = {
+        zsh = {
+            enable = true;
+        };
+    };
+
     # Settings used for polkit
     security = {
         polkit = {
