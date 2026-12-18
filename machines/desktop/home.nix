@@ -258,14 +258,6 @@ in
         };
     };
 
-    programs = {
-        mpv = {
-            config = {
-                vaapi-device = "/dev/dri/renderD129";
-            };
-        };
-    };
-
     services = {
         ngb = {
             enable = true;

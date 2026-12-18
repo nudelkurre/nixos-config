@@ -36,6 +36,7 @@ in
             fullscreen = true;
             gpu-context = "wayland";
             hwdec = "vaapi-copy";
+            vaapi-device = "/dev/dri/igpu-render";
             vo = "gpu";
             volume-max = "100";
             volume = "60";
