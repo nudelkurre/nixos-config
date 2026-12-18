@@ -353,6 +353,13 @@
                 DEVICES_TO_ENABLE_ON_LAN_CONNECT = "wifi";
             };
         };
+        udev = {
+            enable = true;
+            extraRules = ''
+                SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:00:02.0", SYMLINK+="dri/igpu-card"
+                SUBSYSTEM=="drm", KERNEL=="renderD*",   KERNELS=="0000:00:02.0", SYMLINK+="dri/igpu-render"
+            '';
+        };
         udisks2 = {
             enable = true;
         };

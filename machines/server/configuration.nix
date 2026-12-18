@@ -200,6 +200,13 @@
                 NMI_WATCHDOG = "1";
             };
         };
+        udev = {
+            enable = true;
+            extraRules = ''
+                SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:00:02.0", SYMLINK+="dri/igpu-card"
+                SUBSYSTEM=="drm", KERNEL=="renderD*",   KERNELS=="0000:00:02.0", SYMLINK+="dri/igpu-render"
+            '';
+        };
     };
 
     sops = {

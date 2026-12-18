@@ -500,6 +500,13 @@
         };
         udev = {
             enable = true;
+            extraRules = ''
+                SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:10:00.0", SYMLINK+="dri/dgpu-card"
+                SUBSYSTEM=="drm", KERNEL=="renderD*",   KERNELS=="0000:10:00.0", SYMLINK+="dri/dgpu-render"
+
+                SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:30:00.0", SYMLINK+="dri/igpu-card"
+                SUBSYSTEM=="drm", KERNEL=="renderD*",   KERNELS=="0000:30:00.0", SYMLINK+="dri/igpu-render"
+            '';
             packages = [
                 pkgs.headsetcontrol
             ];
