@@ -20,4 +20,15 @@
             options = osConfig.nix.gc.options;
         };
     };
+
+    xdg = {
+        binHome = "${config.home.homeDirectory}/.local/bin";
+        enable = true;
+        localBinInPath = true;
+        userDirs = {
+            createDirectories = true;
+            enable = true;
+            setSessionVariables = false;
+        };
+    };
 }
