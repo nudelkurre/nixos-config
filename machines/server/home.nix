@@ -10,7 +10,7 @@
     home = {
         file = {
             container = {
-                source = pkgs.writeShellScript "pokemon-dl" ''
+                source = pkgs.writeShellScript "container" ''
                     container() {
                         docker_compose_path="/nfs/docker/compose"
                         compose_stacks=$(find $docker_compose_path -maxdepth 1 -mindepth 1 -type d ! -name '.*' | sort)
@@ -58,6 +58,35 @@
                     }
                 '';
                 target = "${config.home.homeDirectory}/.local/bin/container";
+            };
+            container_bash_completion = {
+                source = pkgs.writeShellScript "_container_completion" ''
+                    _container_completion() {
+                    local cur first
+                    cur="''${COMP_WORDS[COMP_CWORD]}"
+                    first="''${COMP_WORDS[1]}"
+                    local opts="up down prune ps edit edit-env"
+                    local composes="$(find /nfs/docker/compose -maxdepth 1 -mindepth 1 -type d ! -name '.*' | cut -d '/' -f5 2>/dev/null)"
+                    local status="up down ps"
+                    local all="''${composes} ''${opts}"
+
+                    if (( COMP_CWORD == 1 )); then
+                        COMPREPLY=( $(compgen -W "$opts" -- "$cur") )
+                    elif (( COMP_CWORD == 2 )); then
+                        if [[ "$first" == "up" || "$first" == "down" ]]; then
+                            COMPREPLY=( $(compgen -W "$composes all" -- "$cur") )
+                        elif [[  "$first" == "edit" || "$first" == "edit-env" ]]; then
+                            COMPREPLY=( $(compgen -W "$composes" -- "$cur") )
+
+                        fi
+                    else
+                        COMPREPLY=()
+                    fi
+
+                    complete -F _container_completion container
+                }
+                '';
+                target = "${config.home.homeDirectory}/.bash_container_completion";
             };
             container_zsh_completion = {
                 text = ''
