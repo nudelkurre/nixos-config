@@ -233,7 +233,7 @@
                             home-manager = {
                                 extraSpecialArgs = {
                                     inherit sharedSettings;
-                                    hasGui = false;
+                                    hasGui = true;
                                 };
                                 useGlobalPkgs = true;
                                 useUserPackages = true;
@@ -289,7 +289,7 @@
                             home-manager = {
                                 extraSpecialArgs = {
                                     inherit sharedSettings;
-                                    hasGui = false;
+                                    hasGui = true;
                                 };
                                 useGlobalPkgs = true;
                                 useUserPackages = true;
