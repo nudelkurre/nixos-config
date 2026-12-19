@@ -47,19 +47,9 @@
             };
             versions = {
                 intel-vaapi-driver = "2.4.5";
-                yt-dlp = "2026.11.23";
             };
             version-overlay = final: prev: {
                 firefox-esr = pkgs.firefox-esr-153;
-                yt-dlp = prev.yt-dlp.overrideAttrs (old: {
-                    version = versions.yt-dlp;
-                    src = prev.fetchFromGitHub {
-                        owner = "yt-dlp";
-                        repo = "yt-dlp";
-                        rev = versions.yt-dlp;
-                        hash = "sha256-BpxnzY9GOs9sTv/ZWAwYiiJS7VfaMtp5HHOtXDAGgc0=";
-                    };
-                });
                 ngb = prev.ngb.overrideAttrs (old: {
                     makeWrapperArgs = [
                         "--prefix"
