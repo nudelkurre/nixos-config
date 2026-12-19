@@ -231,7 +231,10 @@
                         mangowm.nixosModules.mango
                         {
                             home-manager = {
-                                extraSpecialArgs = { inherit sharedSettings; };
+                                extraSpecialArgs = {
+                                    inherit sharedSettings;
+                                    hasGui = true;
+                                };
                                 useGlobalPkgs = true;
                                 useUserPackages = true;
                                 users = {
@@ -284,7 +287,10 @@
                         mangowm.nixosModules.mango
                         {
                             home-manager = {
-                                extraSpecialArgs = { inherit sharedSettings; };
+                                extraSpecialArgs = {
+                                    inherit sharedSettings;
+                                    hasGui = true;
+                                };
                                 useGlobalPkgs = true;
                                 useUserPackages = true;
                                 users = {
@@ -309,11 +315,42 @@
                 };
                 server = nixpkgs.lib.nixosSystem {
                     modules = [
+                        {
+                            nixpkgs.overlays = [
+                                mypkgs-overlay
+                                ngb.overlay
+                                overlay-unstable
+                                version-overlay
+                            ];
+                        }
                         ./machines/server/configuration.nix
                         ./machines/server/hardware-configuration-server.nix
                         ./machines/shared
                         ./options/nixos.nix
                         sops-nix.nixosModules.sops
+                        home-manager.nixosModules.home-manager
+                        {
+                            home-manager = {
+                                extraSpecialArgs = {
+                                    inherit sharedSettings;
+                                    hasGui = false;
+                                };
+                                useGlobalPkgs = true;
+                                useUserPackages = true;
+                                users = {
+                                    "${sharedSettings.userName}" = {
+                                        imports = [
+                                            ./apps
+                                            ./machines/server/home.nix
+                                            ./options/home-manager.nix
+                                            mangowm.hmModules.mango
+                                            ngb.outputs.homeManagerModules.ngb
+                                            sops-nix.homeManagerModules.sops
+                                        ];
+                                    };
+                                };
+                            };
+                        }
                     ];
                     specialArgs = {
                         inherit sharedSettings;
