@@ -71,7 +71,7 @@
 
                     # Collect visible subdirectory names.
                     for dir in /nfs/docker/compose/*(/N); do
-                        composes+=("${dir:t}")
+                        composes+=("''${dir:t}")
                     done
 
                     if (( CURRENT == 2 )); then
