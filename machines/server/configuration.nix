@@ -3,6 +3,12 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 { pkgs, sharedSettings, ... }:
+let
+    dnsServers = [
+        "9.9.9.9"
+        "149.112.112.112"
+    ];
+in
 {
     # Set bootloader config
     boot = {
@@ -136,10 +142,7 @@
                 };
             };
         };
-        nameservers = [
-            "1.1.1.1"
-            "1.0.0.1"
-        ];
+        nameservers = dnsServers;
         useDHCP = false;
         usePredictableInterfaceNames = false;
         vlans = {
@@ -264,10 +267,7 @@
         docker = {
             daemon = {
                 settings = {
-                    dns = [
-                        "1.1.1.1"
-                        "1.0.0.1"
-                    ];
+                    dns = dnsServers;
                 };
             };
             enable = true;
