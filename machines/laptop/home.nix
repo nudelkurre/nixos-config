@@ -49,6 +49,7 @@ in
         ];
         sessionVariables = {
             EDITOR = "nano";
+            SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
         };
         # This value determines the Home Manager release that your configuration is
         # compatible with. This helps avoid breakage when a new Home Manager release

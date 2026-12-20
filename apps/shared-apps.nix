@@ -7,6 +7,7 @@
             python3
             yt-dlp
         ] ++ lib.optionals hasGui [
+            bitwarden-desktop
             imv
             mypkgs.freetube
             nemo-with-extensions
