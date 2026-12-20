@@ -426,11 +426,21 @@
         };
     };
 
+    theme = {
+        color = {
+            main = "green";
+            secondary = "sky";
+        };
+        gtk = {
+            size = "compact";
+        };
+        variant = "frappe";
+    };
+
     # Set your time zone.
     time = {
         timeZone = sharedSettings.timeZone;
     };
-
 
     virtualisation = {
         docker = {
